@@ -1,0 +1,34 @@
+# Environnements Python locaux (recrees par scripts/setup_envs)
+envs/*/
+!envs/*.txt
+!envs/*.yml
+!envs/README.md
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Intermediaires de pipeline : jamais versionnes
+work/
+logs/
+
+# Resultats : seuls les CSV fusionnes comptent, mais ils sont regenerables
+results/*
+!results/.gitkeep
+
+# Bases de donnees : les entrees brutes et derivees sont volumineuses
+bdd/input/*
+bdd/smi/*
+bdd/csv/*
+!bdd/*/.gitkeep
+
+# Secrets (cle de licence AgeXtend)
+config/secrets.toml
+.env
+
+# OS
+.DS_Store
+Thumbs.db

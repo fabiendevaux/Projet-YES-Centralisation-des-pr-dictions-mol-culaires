@@ -1,0 +1,6 @@
+# Environnement ADMET-AI -- Python 3.11 ou plus.
+# Le paquet pip embarque les poids des modeles : ne pas installer depuis les
+# sources du zip, dont resources/models est vide.
+admet-ai>=2.0
+pandas
+numpy

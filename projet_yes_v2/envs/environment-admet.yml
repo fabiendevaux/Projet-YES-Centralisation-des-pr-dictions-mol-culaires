@@ -1,0 +1,10 @@
+# conda env create -f envs/environment-admet.yml
+name: projet-yes-admet
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - openbabel
+  - pip
+  - pip:
+      - -r requirements-admet.txt

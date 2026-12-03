@@ -1,0 +1,128 @@
+# ============================================================================
+# Configuration du projet projet_yes
+# ----------------------------------------------------------------------------
+# Tous les chemins relatifs sont resolus depuis la racine du projet (dossier
+# qui contient ce dossier config/). Rien ici n'est obligatoire : chaque valeur
+# a un defaut raisonnable dans src/pipeline/config.py.
+# ============================================================================
+
+[paths]
+# Bases d'entree et derivees
+input_dir = "bdd/input"     # fichiers bruts (tout format lu par Open Babel)
+# Nom explicite : un .smi depose a la main n'est pas forcement canonique au
+# sens d'Open Babel, alors qu'AgeXtend l'exige. Ce dossier ne contient que des
+# .smi produits par l'etape 1 ; les .smi bruts vont dans input/.
+smi_dir   = "bdd/smi canonisé"   # .smi canonises produits par Open Babel
+csv_dir   = "bdd/csv"       # .csv (colonne smiles) prets pour les predicteurs
+work_dir  = "work"          # sorties intermediaires par module (jetables)
+result_dir = "results"      # UNIQUEMENT les CSV fusionnes
+log_dir   = "logs"
+module_dir = "modules"
+
+[openbabel]
+# Chemin de l'executable obabel. "auto" = cherche dans le PATH, puis dans
+# l'environnement conda/venv "core", puis dans modules/openbabel/bin.
+executable = "auto"
+# Format de sortie SMILES : "can" = SMILES canonique (requis par AgeXtend).
+output_format = "can"
+# Retire les doublons de structure au moment de la conversion.
+unique = true
+# Ajoute le titre/nom de la molecule en 2e colonne du .smi quand il existe.
+keep_title = true
+# Nombre de molecules par lot pour les gros fichiers (0 = pas de decoupage).
+batch_size = 0
+# Formats forces si "obabel -L formats" n'est pas interrogeable.
+fallback_formats = ["sdf", "mol", "mol2", "pdb", "xyz", "smi", "smiles", "can",
+                    "inchi", "cml", "cif", "pdbqt", "mdl", "sd", "mrv", "gjf"]
+
+[smiles]
+# Nom de la colonne SMILES ecrite dans les CSV generes (et attendue en entree).
+column = "smiles"
+# Nom de la colonne identifiant (vide => genere molN).
+id_column = "mol_id"
+# Noms de colonnes acceptes en lecture d'un CSV deja existant.
+accepted_columns = ["smiles", "smile", "canonical_smiles", "SMILES", "Smiles"]
+
+[agextend]
+# Environnement Python dedie (voir [environments]).
+env = "agextend"
+# Cle de licence. A laisser vide ici : mettre la vraie cle dans
+# config/secrets.toml (non versionne) ou dans la variable AGEXTEND_LICENSE.
+license_key = ""
+# Modules optionnels d'AgeXtend (cf. README AgeXtend).
+probs = true   # probabilites d'explicabilite / toxicite
+hc    = true   # module toxicite (Health Check)
+ts    = true   # test de similarite de Tanimoto
+bdl   = true   # cibles BindingDB + regle de Lipinski
+# Taille des lots envoyes au predicteur (memoire).
+chunk_size = 2000
+# Cache des modeles Signaturizer (TensorFlow Hub). AgeXtend les telecharge a
+# l'execution en HTTP SIMPLE : derriere un portail captif (wifi d'ecole, hotel)
+# la requete est detournee vers la page de connexion, et tarfile echoue sur
+# "invalid header". Les modeles pre-charges ici evitent tout acces reseau.
+# Pre-chargement : python run.py precharger
+tfhub_cache = "modules/tfhub_cache"
+# Prefixe applique aux colonnes AgeXtend dans le CSV fusionne.
+prefix = "agex_"
+# Colonnes conservees dans la fusion : "geroprotective" (facteurs
+# geroprotecteurs seuls), ou "all" (tout ce que renvoie AgeXtend).
+keep = "geroprotective"
+
+[admet]
+env = "admet"
+# Prefixe applique aux colonnes ADMET-AI dans le CSV fusionne.
+prefix = "admet_"
+# "all" = toutes les predictions ADMET-AI (comportement demande).
+keep = "all"
+# Inclure les percentiles DrugBank calcules par ADMET-AI.
+drugbank_reference = true
+# Taille des lots (0 = tout d'un coup).
+chunk_size = 0
+
+[merge]
+# Cle de jointure entre les deux modules : le SMILES canonique.
+on = "smiles"
+# "outer" garde toutes les molecules meme si un module a echoue sur certaines.
+how = "outer"
+# Un seul fichier fusionne par run, nomme <base>_merged.csv
+filename_suffix = "_merged"
+# Ecrire aussi un manifeste JSON a cote du CSV fusionne.
+write_manifest = true
+
+[environments]
+# Comment chaque etape est executee. Trois environnements separes, car les
+# dependances d'AgeXtend (python 3.8, rdkit 2022.3.1, tensorflow 2.12) et
+# d'ADMET-AI (python >=3.11, rdkit >=2025.9, torch) sont incompatibles.
+#
+# kind = "venv"   -> interpreteur dans envs/<name>/
+# kind = "conda"  -> environnement conda/mamba nomme
+# kind = "system" -> interpreteur courant (deconseille sauf pour "core")
+# kind = "path"   -> chemin explicite vers un python
+
+[environments.core]
+kind = "system"
+python = ""
+
+[environments.agextend]
+# Environnement conda cree dans envs/agextend-conda : le Python 3.8 installe
+# sous Windows est en 32 bits, or tensorflow 2.12 n'existe qu'en 64 bits.
+kind = "venv"
+name = "agextend"
+python = "C:/Users/fabie_6s410zt/Desktop/projet_yes_v2/envs/agextend-conda/python.exe"
+python_version = "3.8"
+
+[environments.admet]
+kind = "venv"
+name = "admet"
+python = ""
+python_version = "3.11"
+
+[run]
+# Validation des SMILES avant envoi aux predicteurs (necessite rdkit dans core,
+# sinon ignore avec un avertissement).
+validate_smiles = true
+# Mode simulation : remplace AgeXtend et ADMET-AI par des predicteurs factices
+# pour tester la pipeline de bout en bout sans licence ni modeles installes.
+mock = false
+# Ne pas relancer un module si sa sortie intermediaire existe deja.
+resume = true

@@ -1,0 +1,12 @@
+# conda env create -f envs/environment-agextend.yml
+name: projet-yes-agextend
+channels:
+  - conda-forge
+dependencies:
+  - python=3.8
+  - openbabel            # pratique : obabel disponible dans cet env aussi
+  - pip
+  - pip:
+      - -r requirements-agextend.txt
+      - --index-url https://test.pypi.org/simple/
+      - AgeXtend

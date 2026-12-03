@@ -1,0 +1,8 @@
+# Environnement core (orchestrateur + interface).
+# Volontairement vide de dependances obligatoires : l'orchestrateur n'utilise
+# que la bibliotheque standard, pour pouvoir demarrer et diagnostiquer meme
+# quand rien d'autre n'est installe.
+#
+# Facultatif :
+openpyxl        # lecture des bases .xlsx
+pytest          # tests
