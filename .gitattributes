@@ -1,0 +1,23 @@
+# Normalisation des fins de ligne, pour que le projet se comporte pareil
+# sur tous les postes du groupe.
+
+* text=auto
+
+# Les fichiers de commandes Windows doivent garder des fins de ligne CRLF :
+# cmd.exe peut mal interpreter un .bat en LF.
+*.bat text eol=crlf
+
+# Le code Python reste en LF.
+*.py text eol=lf
+
+# Donnees binaires : jamais de conversion.
+*.pkl binary
+*.pt binary
+*.whl binary
+*.exe binary
+*.lic binary
+*.xlsx binary
+*.jpg binary
+*.png binary
+*.gif binary
+*.ico binary

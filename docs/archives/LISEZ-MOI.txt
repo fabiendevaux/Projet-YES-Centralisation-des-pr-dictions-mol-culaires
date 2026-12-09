@@ -1,0 +1,7 @@
+Fichiers conserves pour memoire, qui ne sont plus utilises par le projet.
+
+requirements_agextend_windows_py38.txt
+    Ancienne liste de dependances AgeXtend, remplacee par
+    offline_wheels\offline_requirements_agextend_py38.txt. Elle en differe de
+    quelques paquets (xlrd en plus, openpyxl et ses dependances en moins).
+    Aucun script ne la lit. Vous pouvez supprimer ce dossier sans risque.

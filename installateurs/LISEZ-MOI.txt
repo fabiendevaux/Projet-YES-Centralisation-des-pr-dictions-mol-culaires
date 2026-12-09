@@ -1,0 +1,22 @@
+Installateurs utilises par INSTALLATION_PROJET_YES.bat.
+
+Trois fichiers sont attendus, tous en 64 bits :
+
+  python-3.12*-amd64.exe    moteur ADMET-AI
+                            https://www.python.org/downloads/windows/
+  python-3.8.10-amd64.exe   moteur AgeXtend
+                            https://www.python.org/downloads/release/python-3810/
+  OpenBabel-3.1.1-x64.exe   lecture des fichiers de structure
+                            https://github.com/openbabel/openbabel/releases
+
+Actuellement presents :
+  python-3.12.10-amd64.exe
+  python-3.8.10-amd64.exe
+  OpenBabel-3.1.1-x64.exe
+
+Regles :
+  - un seul fichier par outil, sinon l'installateur ne sait pas lequel choisir ;
+  - versions 64 bits uniquement ;
+  - ne pas renommer : l'installateur cherche ces motifs de nom ;
+  - ces .exe ne sont pas suivis par Git. Pour les publier, utilisez une
+    Release GitHub plutot que l'historique du depot.

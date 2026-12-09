@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------
+# Projet YES - ce qui ne doit pas partir dans Git
+#
+# Regle generale : le depot contient le code, la documentation, les deux
+# .bat, les listes de versions figees et les modeles des moteurs.
+# Tout ce qui est recreable par l'installateur en est exclu.
+# ---------------------------------------------------------------------
+
+# --- Licence AgeXtend : propre a chaque ordinateur, ne doit JAMAIS sortir
+*.lic
+license.lic
+
+# --- Environnements virtuels : recrees par l'installateur, et remplis de
+#     chemins absolus propres a la machine qui les a construits.
+.venv/
+venv/
+env/
+
+# --- Caches Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- Roues hors ligne : 828 Mo, dont trois fichiers depassent la limite
+#     de 100 Mo de GitHub. L'installateur telecharge les dependances
+#     quand ce dossier est absent. Les listes de versions, elles, restent
+#     suivies : ce sont elles qui garantissent des versions identiques.
+offline_wheels/**
+!offline_wheels/
+!offline_wheels/*.txt
+
+# --- Installateurs Windows : 90 Mo de binaires retelechargeables depuis
+#     python.org et le depot Open Babel. L'installateur s'en charge.
+installateurs/*.exe
+
+# --- Cache des 25 modeles Signaturizer : 537 Mo retelecharges
+#     automatiquement au premier calcul.
+Module/AgeXtendRuntime/signaturizer_models/
+tfhub_cache/
+
+# --- Open Babel installe dans le dossier du projet par l'installateur
+OpenBabel/
+
+# --- Donnees et sorties de travail : propres a chaque utilisateur
+Bdd/*
+!Bdd/.gitkeep
+Result/*
+!Result/.gitkeep
+Journaux/*
+!Journaux/.gitkeep
+installation.log
+
+# --- Fichiers temporaires Windows et Excel
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
